@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Notes — Saurav Notes</title>
+  <meta name="description" content="Browse and open Class 11 notes for this subject." />
+
+  <meta name="theme-color" content="#2563EB" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Saurav Notes" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/subject.css" />
+</head>
+<body>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a href="index.html" class="back-link" aria-label="Back to subjects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          <span>Subjects</span>
+        </a>
+
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero fade-up">
+        <p class="hero__eyebrow" id="subjectEyebrow">Class 11 · Notes</p>
+        <h1 class="hero__title" id="subjectTitle">Loading subject…</h1>
+        <p class="hero__sub" id="subjectCount"></p>
+      </section>
+
+      <section class="notes-section" aria-label="Notes">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search notes by title…"
+            aria-label="Search notes by title"
+            disabled
+          />
+        </div>
+
+        <div id="notesGridSkeleton" class="notes-grid" aria-hidden="true">
+          <div class="note-card note-card--skeleton"></div>
+          <div class="note-card note-card--skeleton"></div>
+          <div class="note-card note-card--skeleton"></div>
+          <div class="note-card note-card--skeleton"></div>
+        </div>
+
+        <div id="notesGrid" class="notes-grid" aria-live="polite" hidden></div>
+
+        <div id="notesEmpty" class="state" hidden>
+          <p class="state__title">No notes yet</p>
+          <p class="state__body">Your teacher hasn't uploaded notes for this subject yet. Check back soon.</p>
+        </div>
+
+        <div id="notesNoResults" class="state" hidden>
+          <p class="state__title">No matches</p>
+          <p class="state__body">No notes match your search. Try a different title.</p>
+        </div>
+
+        <div id="notesError" class="state state--error" hidden>
+          <p class="state__title">Couldn't load notes</p>
+          <p class="state__body" id="notesErrorBody">Check your connection and try again.</p>
+          <button id="notesRetry" class="btn btn--ghost" type="button">Retry</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Saurav Notes · Built for Class 11 students</p>
+    </footer>
+  </div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/subject.js"></script>
+</body>
+</html>

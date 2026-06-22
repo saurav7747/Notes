@@ -1,0 +1,262 @@
+/* ===========================================================
+   SAURAV NOTES — css/admin.css
+   Styles scoped to admin.html only. Reuses tokens and shared
+   classes from css/styles.css.
+   =========================================================== */
+
+/* ---------- Login screen ---------- */
+.login-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(37, 99, 235, 0.14), transparent 45%),
+    var(--bg);
+}
+.login-screen[hidden] { display: none; }
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  box-shadow: 0 24px 48px -16px var(--shadow-color);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.login-card__mark { width: 40px; height: 40px; margin: 0 auto 4px; }
+.login-card__mark svg { width: 100%; height: 100%; }
+.login-card__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.4rem;
+  text-align: center;
+  margin: 0;
+}
+.login-card__sub {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0 0 6px;
+}
+.login-card__submit { width: 100%; justify-content: center; margin-top: 4px; }
+
+/* ---------- Shared form field styles ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field--inline { min-width: 200px; }
+.field__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.field input,
+.field select {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.field input:focus,
+.field select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.field input[type="file"] { padding: 8px; cursor: pointer; }
+
+.form-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin: 0;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+.form-success {
+  color: var(--success);
+  font-size: 0.85rem;
+  margin: 0;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+/* Inline spinner shown inside buttons while busy */
+.spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: spin .7s linear infinite;
+  display: inline-block;
+}
+.btn--ghost .spinner { border-color: rgba(15,23,42,0.25); border-top-color: var(--text); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.btn[data-busy="true"] .btn__label { opacity: 0.6; }
+.btn[data-busy="true"] .spinner { display: inline-block !important; }
+
+/* ---------- Topbar actions (admin has 2 controls) ---------- */
+.topbar__actions { display: flex; align-items: center; gap: 10px; }
+
+/* ---------- Dashboard layout ---------- */
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .admin-grid { grid-template-columns: 340px 1fr; }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  animation: fadeUp .45s var(--ease) both;
+}
+.panel__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0 0 14px;
+}
+.panel__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.panel__header .panel__title { margin: 0; }
+
+.upload-form { display: flex; flex-direction: column; gap: 14px; }
+.upload-form__submit { width: 100%; justify-content: center; margin-top: 4px; }
+
+/* ---------- Notes list (admin view) ---------- */
+.notes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.note-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  background: var(--bg);
+}
+.note-row__icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+}
+.note-row__icon svg { width: 17px; height: 17px; }
+.note-row__main { flex: 1; min-width: 0; }
+.note-row__title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.note-row__date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+.note-row__actions { display: flex; gap: 6px; flex-shrink: 0; }
+.note-row__actions .btn { padding: 7px 12px; font-size: 0.82rem; }
+
+.note-row--skeleton {
+  min-height: 56px;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+}
+.note-row--skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, var(--border) 50%, transparent 70%);
+  animation: shimmer 1.3s infinite;
+}
+
+#notesList[hidden],
+#notesListSkeleton[hidden] { display: none; }
+
+/* ---------- Confirm dialog ---------- */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 50;
+}
+.dialog-overlay[hidden] { display: none; }
+.dialog {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 24px 48px -16px var(--shadow-color);
+  animation: fadeUp .25s var(--ease) both;
+}
+.dialog__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+}
+.dialog__body { color: var(--text-muted); font-size: 0.9rem; margin: 0 0 18px; }
+.dialog__actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--bg);
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: 0 14px 28px -10px var(--shadow-color);
+  z-index: 60;
+  animation: fadeUp .25s var(--ease) both;
+}
+.toast[hidden] { display: none; }
+.toast--danger { background: var(--danger); color: #fff; }
+.toast--success { background: var(--success); color: #fff; }

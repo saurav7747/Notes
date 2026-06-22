@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Admin — Saurav Notes</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <meta name="theme-color" content="#2563EB" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Saurav Notes Admin" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <!-- ============== LOGIN SCREEN ============== -->
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card fade-up" novalidate>
+      <div class="login-card__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 14C27 9 19 8 10 10v36c9-2 17-1 22 4 5-5 13-6 22-4V10c-9-2-17-1-22 4z" fill="url(#g2)"/>
+          <defs>
+            <linearGradient id="g2" x1="10" y1="8" x2="54" y2="50" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#2563EB"/><stop offset="1" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="login-card__title">Admin Login</h1>
+      <p class="login-card__sub">Sign in to manage Saurav Notes.</p>
+
+      <label class="field">
+        <span class="field__label">Email</span>
+        <input type="email" id="loginEmail" name="email" autocomplete="username" required placeholder="you@example.com" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">Password</span>
+        <input type="password" id="loginPassword" name="password" autocomplete="current-password" required placeholder="••••••••" />
+      </label>
+
+      <p id="loginError" class="form-error" role="alert" hidden></p>
+
+      <button type="submit" id="loginSubmit" class="btn btn--primary login-card__submit">
+        <span class="btn__label">Log In</span>
+        <span class="spinner" hidden aria-hidden="true"></span>
+      </button>
+    </form>
+  </section>
+
+  <!-- ============== DASHBOARD ============== -->
+  <div id="dashboard" class="app" hidden>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 14C27 9 19 8 10 10v36c9-2 17-1 22 4 5-5 13-6 22-4V10c-9-2-17-1-22 4z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand__text">Admin Panel</span>
+        </div>
+
+        <div class="topbar__actions">
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2"/>
+              <path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>
+            </svg>
+          </button>
+          <button id="logoutBtn" class="btn btn--ghost" type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero fade-up">
+        <p class="hero__eyebrow">Saurav Notes</p>
+        <h1 class="hero__title">Upload &amp; manage notes</h1>
+        <p class="hero__sub" id="adminWelcome"></p>
+      </section>
+
+      <div class="admin-grid">
+
+        <!-- Upload panel -->
+        <section class="panel">
+          <h2 class="panel__title">Upload a note</h2>
+          <form id="uploadForm" class="upload-form" novalidate>
+            <label class="field">
+              <span class="field__label">Subject</span>
+              <select id="uploadSubject" required>
+                <option value="" disabled selected>Loading subjects…</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Title</span>
+              <input type="text" id="uploadTitle" placeholder="e.g. Chapter 3 — Sets" required />
+            </label>
+
+            <label class="field">
+              <span class="field__label">PDF File</span>
+              <input type="file" id="uploadFile" accept="application/pdf" required />
+            </label>
+
+            <p id="uploadError" class="form-error" role="alert" hidden></p>
+            <p id="uploadSuccess" class="form-success" role="status" hidden></p>
+
+            <button type="submit" id="uploadSubmit" class="btn btn--primary upload-form__submit">
+              <span class="btn__label">Upload Note</span>
+              <span class="spinner" hidden aria-hidden="true"></span>
+            </button>
+          </form>
+        </section>
+
+        <!-- View / delete panel -->
+        <section class="panel panel--wide">
+          <div class="panel__header">
+            <h2 class="panel__title">Notes</h2>
+            <label class="field field--inline">
+              <span class="field__label">Subject</span>
+              <select id="viewSubject">
+                <option value="" disabled selected>Loading subjects…</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="notesListSkeleton" class="notes-list" aria-hidden="true">
+            <div class="note-row note-row--skeleton"></div>
+            <div class="note-row note-row--skeleton"></div>
+            <div class="note-row note-row--skeleton"></div>
+          </div>
+
+          <ul id="notesList" class="notes-list" hidden></ul>
+
+          <div id="notesListEmpty" class="state" hidden>
+            <p class="state__title">No notes for this subject</p>
+            <p class="state__body">Upload one using the form on the left.</p>
+          </div>
+
+          <div id="notesListError" class="state state--error" hidden>
+            <p class="state__title">Couldn't load notes</p>
+            <p class="state__body">Check your connection and try again.</p>
+            <button id="notesListRetry" class="btn btn--ghost" type="button">Retry</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Saurav Notes Admin · Internal use only</p>
+    </footer>
+  </div>
+
+  <!-- Delete confirmation dialog -->
+  <div id="confirmDialog" class="dialog-overlay" hidden>
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+      <h2 id="confirmTitle" class="dialog__title">Delete this note?</h2>
+      <p id="confirmBody" class="dialog__body">This removes the PDF and its record permanently. This can't be undone.</p>
+      <div class="dialog__actions">
+        <button id="confirmCancel" class="btn btn--ghost" type="button">Cancel</button>
+        <button id="confirmDelete" class="btn btn--danger" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

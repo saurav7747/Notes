@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.55" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="22%" cy="18%" r="60%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- App icon background -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#sheen)"/>
+
+  <!-- Open book mark -->
+  <g>
+    <!-- left page -->
+    <path d="M256 178
+             C228 152 178 140 124 146
+             C118 146.7 113 152 113 158
+             L113 354
+             C113 360.6 118.8 365.7 125.3 365
+             C175 359.7 222 370 256 396
+             Z"
+          fill="url(#page)"/>
+    <!-- right page -->
+    <path d="M256 178
+             C284 152 334 140 388 146
+             C394 146.7 399 152 399 158
+             L399 354
+             C399 360.6 393.2 365.7 386.7 365
+             C337 359.7 290 370 256 396
+             Z"
+          fill="url(#page)" opacity="0.92"/>
+
+    <!-- spine -->
+    <path d="M256 178 L256 396" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- text lines: left page -->
+    <g stroke="#60A5FA" stroke-width="6" stroke-linecap="round" opacity="0.85">
+      <line x1="140" y1="196" x2="222" y2="208"/>
+      <line x1="140" y1="222" x2="226" y2="234"/>
+      <line x1="140" y1="248" x2="222" y2="260"/>
+      <line x1="140" y1="274" x2="226" y2="286"/>
+    </g>
+
+    <!-- text lines: right page -->
+    <g stroke="#60A5FA" stroke-width="6" stroke-linecap="round" opacity="0.85">
+      <line x1="290" y1="208" x2="372" y2="196"/>
+      <line x1="286" y1="234" x2="372" y2="222"/>
+      <line x1="290" y1="260" x2="372" y2="248"/>
+      <line x1="286" y1="286" x2="372" y2="274"/>
+    </g>
+  </g>
+</svg>
